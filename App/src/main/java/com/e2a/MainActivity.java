@@ -9,11 +9,19 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Button;
 
+import com.chaquo.python.Python;
+import com.chaquo.python.android.AndroidPlatform;
+
 public class MainActivity extends Activity {
+
+    private TextView info;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Python starten
+        initializePython();
 
         LinearLayout layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
@@ -27,20 +35,38 @@ public class MainActivity extends Activity {
         title.setTextColor(Color.WHITE);
         title.setGravity(Gravity.CENTER);
 
-        TextView info = new TextView(this);
+        info = new TextView(this);
         info.setText(
             "Welcome to E2A!\n\n" +
             "EXE to APK Android Edition\n\n" +
-            "Die Android-Oberfläche ist installiert.\n" +
-            "Die E2A-Engine muss noch integriert werden."
+            "Chaquopy wird gestartet."
         );
         info.setTextSize(17);
         info.setTextColor(Color.WHITE);
         info.setGravity(Gravity.CENTER);
 
         Button button = new Button(this);
-        button.setText("E2A");
-        button.setEnabled(false);
+        button.setText("Python Engine testen");
+        button.setEnabled(true);
+
+        button.setOnClickListener(v -> {
+            try {
+                String result = Python.getInstance()
+                    .getModule("main")
+                    .callAttr("get_status")
+                    .toString();
+
+                info.setText(
+                    "E2A - EXE to APK\n\n" +
+                    "Python Engine:\n" + result
+                );
+
+            } catch (Exception e) {
+                info.setText(
+                    "Python Fehler:\n" + e.getMessage()
+                );
+            }
+        });
 
         layout.addView(title);
         layout.addView(info);
@@ -48,4 +74,10 @@ public class MainActivity extends Activity {
 
         setContentView(layout);
     }
-          }
+
+    private void initializePython() {
+        if (!Python.isStarted()) {
+            Python.start(new AndroidPlatform(this));
+        }
+    }
+}
