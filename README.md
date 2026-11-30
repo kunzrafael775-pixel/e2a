@@ -2,7 +2,7 @@
 
 **exe2apk** is a tool that converts Windows applications (`.exe` or `.zip`) into installable Android packages (`.apk`) using **WineBOX** integration.  
 It aims to make running Windows programs on Android fast and simple, providing a native-like experience.
-
+And soon for Android too, so you can convert EXE files to APKs.
 ---
 
 ## 🚀 Features
